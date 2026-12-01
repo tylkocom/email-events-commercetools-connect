@@ -89,7 +89,12 @@ describe("worker queue routing", () => {
       notificationType: "Message",
       id: "n-2",
       type: "OrderCreated",
-      order: { id: "order-1", customerEmail: "customer@example.com", orderNumber: "ORD-1" },
+      order: {
+        id: "order-1",
+        customerEmail: "customer@example.com",
+        orderNumber: "ORD-1",
+        store: { typeId: "store", key: "shelfmarket" },
+      },
     });
 
     await worker.queue?.(mainBatch([order]), env);
@@ -160,5 +165,8 @@ function dlqBatch(env: TestEnv, messages: Ackable[]): MessageBatch<QueuePayload>
 }
 
 function mainBatch(messages: Ackable[]): MessageBatch<QueuePayload> {
-  return { queue: "commerce-notifications-email-dev", messages } as unknown as MessageBatch<QueuePayload>;
+  return {
+    queue: "commerce-notifications-email-dev",
+    messages,
+  } as unknown as MessageBatch<QueuePayload>;
 }

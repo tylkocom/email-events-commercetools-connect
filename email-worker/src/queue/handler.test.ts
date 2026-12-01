@@ -32,6 +32,7 @@ describe("handleQueue", () => {
         id: "order-id",
         customerEmail: "customer@example.com",
         orderNumber: "ORD-1",
+        store: { typeId: "store", key: "shelfmarket" },
       },
     });
 
@@ -123,6 +124,7 @@ describe("handleQueue", () => {
         id: "order-id",
         customerEmail: "customer@example.com",
         orderNumber: "ORD-2",
+        store: { typeId: "store", key: "shelfmarket" },
       },
     });
     const ok = createOrderCreatedMessage();
@@ -402,6 +404,7 @@ function createOrderCreatedMessage(): TestMessage {
       id: "order-id",
       customerEmail: "customer@example.com",
       orderNumber: "ORD-1",
+      store: { typeId: "store", key: "shelfmarket" },
     },
   });
 }

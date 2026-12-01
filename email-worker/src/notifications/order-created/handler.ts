@@ -5,6 +5,9 @@ import { hmacSha256Hex } from "../../shared/hmac";
 import { incrementStats } from "../../stats/counters";
 import { renderOrderCreatedEmail, type OrderCreatedNotification } from "./template";
 
+/** commercetools Store the Outlet storefront (shelfmarket) places orders in; main-shop orders share the project. */
+const OUTLET_STORE_KEY = "shelfmarket";
+
 export function isOrderCreatedNotification(
   notification: CommerceNotification | undefined,
 ): notification is OrderCreatedNotification {
@@ -131,7 +134,16 @@ function isOrderWithCustomerEmail(value: unknown): value is {
     order.id.length > 0 &&
     typeof order.customerEmail === "string" &&
     order.customerEmail.length > 0 &&
-    optionalString(order.orderNumber)
+    optionalString(order.orderNumber) &&
+    isOutletStore(order.store)
+  );
+}
+
+function isOutletStore(value: unknown): boolean {
+  return (
+    !!value &&
+    typeof value === "object" &&
+    (value as Record<string, unknown>).key === OUTLET_STORE_KEY
   );
 }
 

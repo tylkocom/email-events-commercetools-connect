@@ -7,7 +7,11 @@ describe("isOrderCreatedNotification", () => {
       notificationType: "Message",
       id: "message-id",
       type: "OrderCreated",
-      order: { id: "order-id", customerEmail: "customer@example.com" },
+      order: {
+        id: "order-id",
+        customerEmail: "customer@example.com",
+        store: { typeId: "store", key: "shelfmarket" },
+      },
     };
 
     expect(isOrderCreatedNotification(notification)).toBe(true);
@@ -29,6 +33,20 @@ describe("isOrderCreatedNotification", () => {
         id: "message-id",
         type: "OrderCreated",
         order: {},
+      }),
+    ).toBe(false);
+  });
+
+  it.each([
+    ["the main shop store", { typeId: "store", key: "tylko" }],
+    ["no store", undefined],
+  ])("rejects OrderCreated notifications from %s (not the Outlet)", (_, store) => {
+    expect(
+      isOrderCreatedNotification({
+        notificationType: "Message",
+        id: "message-id",
+        type: "OrderCreated",
+        order: { id: "order-id", customerEmail: "customer@example.com", store },
       }),
     ).toBe(false);
   });
